@@ -2,6 +2,16 @@
 
 A static mortality calculator that makes no network requests. It shows population-level survival curves from age, sex, country (236 life tables) and ten lifestyle and health questions. Every modeling choice and limitation is shown next to the numbers.
 
+## Calmer pass and chalk style
+
+Presentation only; the model, data, copy and existing storage keys are untouched.
+
+- Effects reduced: no drifting background, cursor spotlight, title shimmer, pulsing dot, button sheen, hover lifts, glow shadows or scroll-driven card motion. Layout, palette, glass cards and the first-visit curve draw are kept.
+- Fixed: the status text beside "Draw the curve" no longer overlaps or spills out of the bar after the first press.
+- New "Chalk" button beside Light / Dark / System. It is a separate style that follows the same light, dark and system choice: a paper-and-chalk-dust light board and a green blackboard dark board, with uneven hand-drawn borders and slightly rough chart lines.
+- The chalk style is saved under the new key `survivalMirror.style` and is cleared by the existing "forget my answers" reset.
+- Handwriting uses fonts already on the visitor's device (the page loads nothing from the network). Devices without a handwriting font show the chalk colours and hand-drawn shapes with a plain typeface.
+
 ## Visual overhaul (glass edition)
 
 Presentation only; the model, data, copy and storage keys are untouched. Entry path: `index.html`.

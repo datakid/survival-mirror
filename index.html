@@ -27,6 +27,7 @@
     try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch(e){ dark = false; }
   }
   root.setAttribute("data-resolved", dark ? "dark" : "light");
+  try { if(localStorage.getItem("survivalMirror.style") === "chalk") root.setAttribute("data-style", "chalk"); } catch(e){}
   try {
     var seen = sessionStorage.getItem("survivalMirror.visited") === "1";
     sessionStorage.setItem("survivalMirror.visited", "1");
@@ -690,11 +691,12 @@ input[type="number"],input[type="text"]{ transition:border-color var(--d-quick) 
   #declineMsg > .msg-inner,#cautionMsg > .msg-inner{ transition:opacity var(--d-reduced) linear; transform:none !important; }
 }
 
-.sticky-preview{ position:relative; display:inline-block; min-width:1px; min-height:1.6em; }
+.sticky-preview{ position:relative; display:inline-grid; min-width:1px; min-height:1.6em; }
 .sticky-preview-a,.sticky-preview-b{
   transition:opacity var(--d-quick) var(--e-quiet);
 }
-.sticky-preview-b{ position:absolute; left:0; top:0; opacity:0; }
+.sticky-preview-a,.sticky-preview-b{ grid-area:1 / 1; min-width:0; }
+.sticky-preview-b{ opacity:0; }
 .sticky-preview[data-cross="true"] .sticky-preview-a{ opacity:0; }
 .sticky-preview[data-cross="true"] .sticky-preview-b{ opacity:1; }
 
@@ -973,23 +975,16 @@ input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;b
 @media (max-width:899px){.line-rail{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}}
 
 @keyframes sceneIn{from{opacity:0;transform:translateY(24px) scale(.985);}to{opacity:1;transform:none;}}
-@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985);}to{opacity:1;transform:none;}}
-@keyframes settle{from{transform:translateY(34px) scale(.975);}to{transform:none;}}
 @media (hover:hover){
   .opt:hover,.radio-row label:hover{transform:translateY(-2px);}
   .hero-facts li:hover{transform:translateY(-4px);border-color:var(--accent-soft);}
   .stat:hover,.compare-item:hover{transform:translateY(-3px);border-color:var(--accent-soft);}
   button.secondary:hover,.copy-btn:not(.icon-only):hover{transform:translateY(-1px);}
   table.ledger tbody tr:hover{background:var(--field-quiet);}
-  .method-item summary:hover{padding-left:10px;}
 }
 @media (prefers-reduced-motion:no-preference){
   [data-firstpaint="1"] .hero h1{animation:fpRiseOnly 720ms var(--e-settle) 60ms both,glint 9s var(--e-glide) 1.6s infinite;}
   [data-firstpaint="1"] .hero-svg path.ha{stroke-dasharray:none;animation:fpFade 1400ms var(--e-quiet) 1200ms both;}
-  @supports (animation-timeline:view()){
-    .tier-3,.method-item{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%;}
-    .tier-1,.tier-2{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 42%;}
-  }
 }
 @media (prefers-reduced-motion:reduce){
   .aurora,.aurora i,.hero h1,.hero-top .eyebrow::before{animation:none;transition:none;}
@@ -1010,37 +1005,58 @@ input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;b
   .sticky-preview{white-space:normal;}
   .honesty-callout{padding:16px 16px 14px 22px;}
 }
+
+:root{--e-spring:cubic-bezier(.22,.61,.36,1);--au-1:rgba(88,90,135,.2);--au-2:rgba(192,122,62,.11);}
+[data-resolved=dark]{--au-1:rgba(120,122,200,.2);--au-2:rgba(224,165,110,.08);--au-3:rgba(80,82,150,.15);}
+.aurora i:nth-child(n){animation:none;}
+header.hero::after,.tier-1::after,.tier-2::after{display:none;}
+.hero-top .eyebrow::before,.hero h1{animation:none;}
+.hero-svg .hm,.hero-svg .hg{display:none;}
+.hero-svg .hglow{opacity:.1;}
+button.primary::after{display:none;}
+button.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:var(--shadow-btn),inset 0 1px 0 rgba(255,255,255,.2);}
+button.primary:not(:disabled):active{transform:scale(.98);}
+.answer-card .stat.median .val{text-shadow:none;}
+.line-rail-seg{filter:none;}
+.line-node[data-node-state=active] .line-node-dot{box-shadow:0 0 0 1.6px var(--accent),0 0 0 6px var(--accent-ring);}
+.line-node[data-node-state=done] .line-node-dot{box-shadow:none;}
+input[type=range]:hover::-webkit-slider-thumb{transform:none;}
+@keyframes sceneIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+@media (hover:hover){.opt:hover,.radio-row label:hover,.hero-facts li:hover,.stat:hover,.compare-item:hover,button.secondary:hover,.copy-btn:not(.icon-only):hover{transform:none;}}
+@media (prefers-reduced-motion:no-preference){[data-firstpaint='1'] .hero h1{animation:fpRiseOnly 360ms var(--e-settle) 60ms both;}[data-firstpaint='1'] .hero-top .styleswitch{animation:fpRiseOnly 360ms var(--e-settle) both;}}
+
+.hero-controls{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.styleswitch{font-family:var(--sans);font-size:12px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:999px;border:1px solid var(--glass-border);background:var(--field-quiet);color:var(--ink-faint);cursor:pointer;transition:color var(--d-quick) var(--e-quiet),border-color var(--d-quick) var(--e-quiet),background var(--d-quick) var(--e-quiet);}
+.styleswitch:hover{color:var(--ink);}
+.styleswitch[aria-pressed=true]{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-wash);}
+.styleswitch svg{width:13px;height:13px;flex:none;}
+
+[data-style=chalk]{--bg:#E9EDE4;--bg-deep:#DDE3D8;--ink:#2B302C;--ink-soft:#565D56;--ink-faint:#6F776F;--rule:#C3CBBF;--accent:#2F6B5E;--accent-soft:#8FB3A8;--accent-wash:rgba(47,107,94,.09);--accent-ring:rgba(47,107,94,.16);--gap-wash-color:rgba(47,107,94,.08);--glass:rgba(255,255,255,.38);--glass-border:rgba(43,48,44,.34);--glass-inset:transparent;--field:rgba(255,255,255,.55);--field-quiet:rgba(255,255,255,.3);--shadow-hero:0 0 0 transparent;--shadow-block:0 0 0 transparent;--shadow-tier2:0 0 0 transparent;--shadow-btn:0 0 0 transparent;--btn-bg:#2B302C;--btn-fg:#F1F3EC;--atm-1:transparent;--atm-2:transparent;--atm-3:transparent;--grain-opacity:.07;--grain-blend:multiply;--chart-axis:#C3CBBF;--chart-base:#8FB3A8;--chart-full:#2F6B5E;--chart-label:#6F776F;--chart-track:#D6DDD1;--ember:#B8683A;--grid:rgba(43,48,44,.07);color-scheme:light;}
+[data-style=chalk][data-resolved=dark]{--bg:#1F2B27;--bg-deep:#18221F;--ink:#EEEDE4;--ink-soft:#BAC1B6;--ink-faint:#8D988F;--rule:#3A4843;--accent:#F2D98B;--accent-soft:#A39A68;--accent-wash:rgba(242,217,139,.1);--accent-ring:rgba(242,217,139,.2);--gap-wash-color:rgba(242,217,139,.1);--glass:rgba(255,255,255,.025);--glass-border:rgba(238,237,228,.3);--field:rgba(255,255,255,.045);--field-quiet:rgba(255,255,255,.028);--btn-bg:#EEEDE4;--btn-fg:#1F2B27;--grain-opacity:.1;--grain-blend:screen;--chart-axis:#46564F;--chart-base:#9FBFD1;--chart-full:#F2D98B;--chart-label:#9AA59C;--chart-track:#32403B;--ember:#F0A58F;--grid:rgba(238,237,228,.05);color-scheme:dark;}
+@media screen{[data-style=chalk]{--serif:'Chalkboard SE','Chalkboard','Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS','Comic Neue',cursive;}}
+[data-style=chalk] .aurora i{display:none;}
+[data-style=chalk] :is(header.hero,.tier-1,.tier-2){backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:30px 24px 32px 22px/24px 32px 22px 30px;}
+[data-style=chalk] :is(header.hero,.tier-1,.tier-2)::before{inset:0;padding:0;background:none;-webkit-mask:none;mask:none;border:1.5px solid var(--glass-border);}
+[data-style=chalk] .hero h1{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;letter-spacing:0;line-height:1.1;font-size:clamp(28px,9cqw,68px);}
+[data-style=chalk] .hero h1::after{content:"";top:100%;margin-top:.04em;width:6.4em;max-width:100%;height:.14em;transform:none;filter:none;background:var(--accent);-webkit-background-clip:border-box;background-clip:border-box;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7C40 3 70 9 110 5S190 8 230 4s50 4 67 2' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7C40 3 70 9 110 5S190 8 230 4s50 4 67 2' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;}
+[data-style=chalk] .wrap h2,[data-style=chalk] .answer-card .stat.median .val{letter-spacing:0;}
+[data-style=chalk] .hero-facts li::before{font-style:normal;}
+[data-style=chalk] :is(.opt,.stat,.compare-item,.hero-facts li,.gate,.honesty-callout,input[type=number],.combo input[type=text]){border-radius:16px 12px 18px 11px/12px 18px 11px 16px;}
+[data-style=chalk] button.primary{background:var(--btn-bg);font-family:var(--serif);box-shadow:none;border-radius:26px 18px 28px 16px/18px 28px 16px 26px;}
+[data-style=chalk] button.primary:not(:disabled):hover{box-shadow:none;}
+[data-style=chalk] .formarea-actionbar-inner{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:1.5px solid var(--glass-border);}
+[data-style=chalk] .combo-list{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;}
+[data-style=chalk] .themeswitch .ts-indicator{background:transparent;box-shadow:inset 0 0 0 1.5px var(--glass-border);}
+[data-style=chalk] .hero-svg,[data-style=chalk] svg.curve{filter:url(#chalkRough);}
+[data-style=chalk] .hero-svg .hglow{display:none;}
 </style>
 </head>
 <body>
 
 <a class="skip-link" href="#mainContent">Skip to main content</a>
 <div class="grain" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-<script>
-(function(){
-  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var blob = document.querySelector(".aurora b");
-  var tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty, cx = 0, cy = 0, raf = 0, card = null;
-  function tick(){
-    x += (tx - x) * .08; y += (ty - y) * .08;
-    if(blob) blob.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-    if(card){
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", Math.round(cx - r.left) + "px");
-      card.style.setProperty("--my", Math.round(cy - r.top) + "px");
-    }
-    raf = (Math.abs(tx - x) + Math.abs(ty - y) > .4) ? requestAnimationFrame(tick) : 0;
-  }
-  document.addEventListener("pointermove", function(e){
-    tx = cx = e.clientX; ty = cy = e.clientY;
-    card = e.target && e.target.closest ? e.target.closest("header.hero,.tier-1,.tier-2") : null;
-    if(blob && !blob.hasAttribute("data-on")) blob.setAttribute("data-on", "");
-    if(!raf) raf = requestAnimationFrame(tick);
-  }, {passive:true});
-})();
-</script>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="chalkRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="copyAnnounce" class="visually-hidden" aria-live="polite"></div>
 
 <div class="wrap" id="mainContent">
@@ -1048,6 +1064,7 @@ input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;b
 <header class="hero plate" id="thresholdPlate" data-plate="threshold">
   <div class="hero-top">
     <p class="eyebrow">A statistical mirror, not a prophecy</p>
+    <div class="hero-controls">
     <div class="themeswitch" role="radiogroup" aria-label="Colour theme">
       <button type="button" role="radio" aria-checked="false" data-theme-choice="light">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M4.1 4.1l1.7 1.7M18.2 18.2l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.1 19.9l1.7-1.7M18.2 5.8l1.7-1.7"/></svg>Light</button>
@@ -1055,6 +1072,8 @@ input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;b
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1z"/></svg>Dark</button>
       <button type="button" role="radio" aria-checked="true" data-theme-choice="system">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M8.4 20.4h7.2"/></svg>System</button>
+    </div>
+    <button type="button" class="styleswitch" id="styleToggle" aria-pressed="false" title="Hand-drawn chalkboard style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z"/><path d="M14 7l3 3"/></svg>Chalk</button>
     </div>
   </div>
 
@@ -2356,6 +2375,18 @@ if(mql){
   else if(mql.addListener) mql.addListener(sysHandler);
 }
 applyTheme(currentPref(), false);
+
+const STYLE_KEY = "survivalMirror.style";
+function applyStyle(on, persistIt){
+  if(on) root.setAttribute("data-style", "chalk"); else root.removeAttribute("data-style");
+  const b = document.getElementById("styleToggle");
+  if(b) b.setAttribute("aria-pressed", on ? "true" : "false");
+  if(persistIt){ try{ if(on) localStorage.setItem(STYLE_KEY, "chalk"); else localStorage.removeItem(STYLE_KEY); }catch(e){} }
+  themeListeners.forEach(function(fn){ fn(); });
+}
+const styleToggle = document.getElementById("styleToggle");
+if(styleToggle) styleToggle.addEventListener("click", function(){ applyStyle(root.getAttribute("data-style") !== "chalk", true); });
+applyStyle(root.getAttribute("data-style") === "chalk", false);
 
 let faviconLink = document.getElementById("favicon");
 function faviconHref(mode){
@@ -3906,8 +3937,10 @@ document.getElementById("wipeBtn").addEventListener("click", function(){
     localStorage.removeItem("survivalMirror.v2");
     localStorage.removeItem("survivalMirror.v1");
     localStorage.removeItem(THEME_KEY);
+    localStorage.removeItem(STYLE_KEY);
   }catch(e){}
   applyTheme("system", false);
+  applyStyle(false, false);
   selections = Object.assign({}, DEFAULTS);
   selectedCountry = "USA";
   if(typeof closeCombo === "function") closeCombo();
@@ -4714,10 +4747,13 @@ function ensureStickyStructure(node){
 function crossFadeText(node, text){
   ensureStickyStructure(node);
   const showingB = !!stickyCrossState.get(node);
-  const back = showingB ? node.querySelector(".sticky-preview-a") : node.querySelector(".sticky-preview-b");
+  const a = node.querySelector(".sticky-preview-a"), b = node.querySelector(".sticky-preview-b");
+  const back = showingB ? a : b, front = showingB ? b : a;
   back.textContent = text;
   node.setAttribute("data-cross", showingB ? "false" : "true");
   stickyCrossState.set(node, !showingB);
+  if(node._clearTimer) clearTimeout(node._clearTimer);
+  node._clearTimer = setTimeout(function(){ front.textContent = ""; }, 400);
 }
 function updateStickyPreviewLive(){
   if(document.getElementById("results").style.display === "block") return;
