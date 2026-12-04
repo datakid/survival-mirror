@@ -2,6 +2,18 @@
 
 A static mortality calculator that makes no network requests. It shows population-level survival curves from age, sex, country (236 life tables) and ten lifestyle and health questions. Every modeling choice and limitation is shown next to the numbers.
 
+## Visual overhaul (glass edition)
+
+Presentation only; the model, data, copy and storage keys are untouched. Entry path: `index.html`.
+
+- Drifting aurora backdrop with a graph-paper grid and a cursor-following glow.
+- Charcoal and cream glass cards with gradient edge rings and a pointer spotlight.
+- Hero rebuilt around a large reflected serif title, a glint sweep and a living survival curve (gradient stroke, gap wash, travelling marker).
+- Numbered serif section headings, spring-eased pills and custom radios, sheen button, floating glass action dock, custom range sliders.
+- Scroll-driven section reveals where the browser supports them; every animation switches off under `prefers-reduced-motion`.
+- New favicon: charcoal squircle, cream curve, ember median dot, re-tinted per theme.
+- Still zero network requests; the Content-Security-Policy is unchanged and only system fonts are used.
+
 ## What's new in this version
 
 ### More honest
