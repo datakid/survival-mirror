@@ -137,7 +137,7 @@ Presentation only; the model, data, copy and storage keys are untouched. Entry p
 - Bulk uploads stay in memory only. Bulk sheets accept `Not sure` / `unknown` / `don't know` as answers.
 - No tables or backend are used.
 
-## Not yet implemented / ideas
+## Not yet implemented
 - Age-specific BMI. The NCD-RisC 2024 age-specific files exist, but they need to be pre-filtered to the latest year (for example with a spreadsheet) before `tools/` can process them.
 - Age-specific smoking (no source supplied).
 - Country figures for stroke, heart attack, kidney disease and COPD. This needs a GBD Results export of *prevalence* by country and sex; the supplied export holds global diet-attributable burden only.
