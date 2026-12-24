@@ -1,5 +1,4 @@
-# Survival Mirror — v8
-
+# Survival Mirror
 A static mortality calculator that makes no network requests. It shows population-level survival curves from age, sex, country (236 life tables) and ten lifestyle and health questions. Every modeling choice and limitation is shown next to the numbers.
 
 ## Calmer pass and chalk style
