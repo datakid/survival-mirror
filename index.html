@@ -36,6 +36,7 @@
 })();
 </script>
 
+<link rel="preload" href="fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 <!-- Previous design, switched off and kept only for reference. Safe to delete. The live styles are in css/app.css. -->
 <style media="not all">
@@ -1098,7 +1099,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:none;}
       <span class="hm-tag up" aria-hidden="true">Women</span>
       <span class="hm-tag down" aria-hidden="true">Men</span>
     </div>
-    <figcaption><span id="heroReadout"></span><span id="heroSource"></span></figcaption>
+    <figcaption><span id="heroReadout">Half still alive: women at 85, men at 80.</span><span id="heroSource">United States, 2023 life table, from age 18. One stroke per year of age.</span></figcaption>
   </figure>
 </header>
 
@@ -2319,8 +2320,6 @@ function monteCarloMedian(qxArray, startAge, selections, factors, groups, runs, 
 }
 </script>
 
-<script src="xlsx.full.min.js"></script>
-<script>Object.freeze(Object.prototype);</script>
 <script src="js/mirror.js"></script>
 
 <script>
@@ -4532,7 +4531,27 @@ renderCountryQuality();
 renderLimits();
 renderQuestions();
 renderQuestionsInto("bulkQuestionsHost", bulkSelections);
-applyBulkAvailability(xlsxAvailable());
+/* SheetJS is large and only bulk mode needs it, so it loads once the page is up.
+   Object.prototype is frozen after it runs and before any spreadsheet can be parsed. */
+function loadXlsx(){
+  const s = document.createElement("script");
+  const done = function(){
+    Object.freeze(Object.prototype);
+    applyBulkAvailability(xlsxAvailable());
+  };
+  s.onload = done;
+  s.onerror = done;
+  s.src = "xlsx.full.min.js";
+  document.head.appendChild(s);
+}
+applyBulkAvailability(false);
+document.querySelector('#entryModeSwitch [data-mode-choice="bulk"]').title = "Loading the spreadsheet reader\u2026";
+function queueXlsx(){
+  if("requestIdleCallback" in window) requestIdleCallback(loadXlsx, {timeout:2000});
+  else setTimeout(loadXlsx, 200);
+}
+if(document.readyState === "complete") queueXlsx();
+else window.addEventListener("load", queueXlsx, {once:true});
 const hc = document.getElementById("heroCount");
 if(hc) hc.textContent = String(COUNTRY_ORDER.length);
 

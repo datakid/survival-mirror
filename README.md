@@ -1,6 +1,17 @@
 # Survival Mirror
 A static mortality calculator that makes no network requests. It shows population-level survival curves from age, sex, country (236 life tables) and ten lifestyle and health questions. Every modeling choice and limitation is shown next to the numbers.
 
+## Loading pass
+
+The model, data, saved answers and visual design are untouched.
+
+- `xlsx.full.min.js` (about 950 KB) loads after the page's load event instead of blocking it. The bulk button stays disabled until it is ready. `Object.prototype` is still frozen, now right after the library runs and before any spreadsheet can be parsed.
+- The main typeface is preloaded, so text settles sooner.
+- The hero caption ships with its default text, so the page below it no longer moves when the script fills it in.
+- Still to do: the two switched-off `<style media="not all">` blocks in `index.html` hold the previous design. They are unused and can be deleted.
+
+The two sections below describe earlier designs and are kept as history. The current look is in `css/app.css`.
+
 ## Calmer pass and chalk style
 
 Presentation only; the model, data, copy and existing storage keys are untouched.
@@ -126,7 +137,10 @@ Presentation only; the model, data, copy and storage keys are untouched. Entry p
 - `flowtest.html` — automated flow check (gate → calculate → animation end state)
 
 ## Files
-- `index.html` — the whole app (HTML, CSS, JS inline; strict CSP with `connect-src 'none'`)
+- `index.html` — markup, life tables, model and app code, print styles (strict CSP with `connect-src 'none'`)
+- `css/app.css` — the live styles, main and chalk
+- `js/mirror.js` — the hero figure
+- `fonts/` — self-hosted typefaces
 - `xlsx.full.min.js` — SheetJS CE 0.20.3, served from the same origin, used only by bulk mode
 - `flowtest.html` — test harness
 
