@@ -8,9 +8,9 @@
 <meta property="og:title" content="Survival Mirror">
 <meta property="og:description" content="A statistical mirror, not a prophecy.">
 <meta property="og:type" content="website">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="theme-color" content="#F4F1E9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F13" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#EDEBE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15151A" media="(prefers-color-scheme: dark)">
 <title>Survival Mirror</title>
 <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.t{fill:%2317171C}.r{stroke:%23585A87}.c{stroke:%23F4F1E9}.d{fill:%23E0A56E;stroke:%2317171C}@media(prefers-color-scheme:dark){.t{fill:%23C4C2EC}.r{stroke:%23F4F1E9}.c{stroke:%2317171C}.d{fill:%23C07A3E;stroke:%23C4C2EC}}%3C/style%3E%3Crect class='t' x='2' y='2' width='60' height='60' rx='19'/%3E%3Crect class='r' x='5.5' y='5.5' width='53' height='53' rx='15.5' fill='none' stroke-width='1.5' opacity='.6'/%3E%3Cpath class='c' d='M12 19C25 19 31 22 36 31S44 47 52 47' fill='none' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle class='d' cx='36' cy='31' r='5.5' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="mask-icon" color="#585A87" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M13 18C25 18 32 20 37 29S45 46 51 46' fill='none' stroke='black' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -36,7 +36,9 @@
 })();
 </script>
 
-<style>
+<link rel="stylesheet" href="css/app.css">
+<!-- Previous design, switched off and kept only for reference. Safe to delete. The live styles are in css/app.css. -->
+<style media="not all">
 :root{
   --bg:#F4F1E9;
   --bg-deep:#EAE5D9;
@@ -823,6 +825,9 @@ svg.curve text{paint-order:stroke fill;stroke:var(--bg);stroke-width:3.5px;strok
   #results[data-reveal="run"] #compareRow .compare-item{ animation-delay:calc(var(--reveal-late, 1700ms) + var(--i, 0) * 70ms); }
 }
 
+</style>
+<!-- Print report styles: in use. -->
+<style>
 #printReport{display:none;}
 @media print{
   @page{ margin:16mm 15mm; }
@@ -869,6 +874,9 @@ svg.curve text{paint-order:stroke fill;stroke:var(--bg);stroke-width:3.5px;strok
   .pr-foot{border-top:1pt solid #333;padding-top:6pt;margin-top:14pt;font-family:var(--sans);font-size:8pt;color:#444;break-inside:avoid;}
   .pr-empty{font-size:12pt;margin-top:20pt;}
 }
+</style>
+<!-- Previous design, continued. Switched off, safe to delete. -->
+<style media="not all">
 :root{--maxw:820px;--r-lg:32px;--r-md:20px;--r-sm:14px;--glass-blur:26px;--ember:#C07A3E;--e-spring:cubic-bezier(.34,1.56,.64,1);--glass:rgba(255,255,255,.44);--au-1:rgba(88,90,135,.30);--au-2:rgba(192,122,62,.20);--au-3:rgba(33,31,27,.10);--grid:rgba(33,31,27,.06);--spot:rgba(88,90,135,.11);--edge-hi:rgba(255,255,255,.95);--edge-lo:rgba(88,90,135,.30);}
 [data-resolved="dark"]{--bg:#0F0F13;--bg-deep:#09090C;--ember:#E0A56E;--glass:rgba(255,255,255,.042);--au-1:rgba(120,122,200,.30);--au-2:rgba(224,165,110,.12);--au-3:rgba(80,82,150,.22);--grid:rgba(255,255,255,.04);--spot:rgba(173,171,218,.10);--edge-hi:rgba(255,255,255,.24);--edge-lo:rgba(173,171,218,.22);}
 html{scrollbar-color:var(--accent-soft) transparent;scrollbar-width:thin;}
@@ -1054,9 +1062,8 @@ input[type=range]:hover::-webkit-slider-thumb{transform:none;}
 <body>
 
 <a class="skip-link" href="#mainContent">Skip to main content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="chalkRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="surface" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="chalkGrain" x="-3%" y="-12%" width="106%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" result="drawn"/><feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -2" result="grain"/><feComposite in="drawn" in2="grain" operator="in"/></filter></svg>
 <div id="copyAnnounce" class="visually-hidden" aria-live="polite"></div>
 
 <div class="wrap" id="mainContent">
@@ -1085,26 +1092,14 @@ input[type=range]:hover::-webkit-slider-thumb{transform:none;}
     <li><b>Never validated.</b> It combines published studies sensibly, and that's the whole claim.</li>
   </ul>
   <p class="small">Population data: national life tables for <span id="heroCount">236</span> locations &mdash; the <a href="https://www.ssa.gov/oact/STATS/table4c6.html" target="_blank" rel="noopener noreferrer">U.S. Social Security Administration's own 2023 table</a> for the United States, and the <a href="https://population.un.org/dataportal/" target="_blank" rel="noopener noreferrer">UN Population Division Data Portal's</a> 2023 estimate (World Population Prospects, 2024 Revision) everywhere else. Pick your country below; the source and its reliability are shown with your result. Full citations, including how ages beyond 100 are modeled, are under &ldquo;Full source citations&rdquo; further down.</p>
-  <svg class="hero-svg" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="hmFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.24"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient>
-      <linearGradient id="hmLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--ember)"/></linearGradient>
-    </defs>
-    <g class="hgrid"><line x1="120" y1="14" x2="120" y2="176"/><line x1="240" y1="14" x2="240" y2="176"/><line x1="360" y1="14" x2="360" y2="176"/><line x1="480" y1="14" x2="480" y2="176"/><line x1="600" y1="14" x2="600" y2="176"/></g>
-    <line x1="0" y1="176" x2="720" y2="176" stroke="var(--chart-axis)" stroke-width="1"></line>
-    <path class="ha" d="M0,30 C200,33 380,70 480,122 C560,160 640,172 720,175 L720,176 L0,176 Z" fill="url(#hmFade)"></path>
-    <path class="ha hgap" d="M0,30 C200,33 380,70 480,122 C560,160 640,172 720,175 L720,176 C660,175 600,170 520,148 C400,90 220,36 0,30 Z"></path>
-    <path d="M0,30 C200,33 380,70 480,122 C560,160 640,172 720,175" fill="none" stroke="var(--chart-base)" stroke-width="1.8" stroke-linecap="round" pathLength="1"></path>
-    <path class="hglow" d="M0,30 C220,36 400,90 520,148 C600,170 660,175 720,176" fill="none" stroke="var(--chart-full)" stroke-width="10" stroke-linecap="round" pathLength="1"></path>
-    <path d="M0,30 C220,36 400,90 520,148 C600,170 660,175 720,176" fill="none" stroke="url(#hmLine)" stroke-width="2.6" stroke-linecap="round" pathLength="1"></path>
-    <path class="hg" d="M0,30 C220,36 400,90 520,148 C600,170 660,175 720,176" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" pathLength="1"></path>
-    <g class="hm" opacity="0">
-      <circle r="12" fill="var(--ember)" opacity=".22"></circle>
-      <circle r="4.6" fill="var(--ember)" stroke="var(--bg)" stroke-width="2"></circle>
-      <animateMotion dur="11s" begin="2.4s" repeatCount="indefinite" path="M0,30 C220,36 400,90 520,148 C600,170 660,175 720,176"></animateMotion>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.07;.9;1" dur="11s" begin="2.4s" repeatCount="indefinite"></animate>
-    </g>
-  </svg>
+  <figure class="hero-figure">
+    <div class="hero-plot" id="heroPlot">
+      <svg class="hero-mirror" id="heroMirror" viewBox="0 0 1080 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+      <span class="hm-tag up" aria-hidden="true">Women</span>
+      <span class="hm-tag down" aria-hidden="true">Men</span>
+    </div>
+    <figcaption><span id="heroReadout"></span><span id="heroSource"></span></figcaption>
+  </figure>
 </header>
 
 <section class="tier-2 plate" id="gateSection" data-plate="threshold">
@@ -1290,6 +1285,10 @@ input[type=range]:hover::-webkit-slider-thumb{transform:none;}
   <p class="small" style="margin-bottom:14px;" id="resultsCaption"></p>
   <div id="liveSummary" class="visually-hidden" aria-live="polite"></div>
   <div class="stat-row" id="statRow"></div>
+  <p class="small">The lighter line uses only your age, sex and country, the same starting point everyone gets. The stronger line adds your answers. The shaded gap between them is everything the questionnaire changed. The y-axis is the share of the group still alive.</p>
+  <div class="curve-legend" aria-hidden="true"><span><i class="lg lg-base"></i>Age and sex only</span><span><i class="lg lg-full"></i>With your answers</span><span><i class="lg lg-gap"></i>The difference</span></div>
+  <div class="curve-wrap"><svg class="curve" id="curveSvg" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="curveTitle curveDesc"><title id="curveTitle">Survival curves</title><desc id="curveDesc"></desc></svg></div>
+  <div class="compare-row" id="compareRow"></div>
   <p class="freq-sentence" id="freqSentence"></p>
   <aside class="honesty-callout" id="honestyCallout" aria-labelledby="honestyTitle">
     <p class="honesty-title" id="honestyTitle">Three things to keep in mind with these numbers</p>
@@ -1299,11 +1298,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:none;}
     <button class="switch" id="hideAgesSwitch" type="button" aria-pressed="false" aria-labelledby="hideAgesLabel"><span class="knob"></span></button>
     <span id="hideAgesLabel">Hide the specific ages &mdash; show only what moves the needle</span>
   </div>
-  <p class="small" style="margin:14px 0 4px;">The muted line uses only your age, sex and country, the same starting point everyone gets. The indigo line adds your answers. The shaded gap between them is everything the questionnaire changed. The y-axis is the share of the group still alive.</p>
-  <div class="curve-legend" aria-hidden="true"><span><i class="lg lg-base"></i>Age and sex only</span><span><i class="lg lg-full"></i>With your answers</span><span><i class="lg lg-gap"></i>The difference</span></div>
-  <div class="curve-wrap"><svg class="curve" id="curveSvg" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="curveTitle curveDesc"><title id="curveTitle">Survival curves</title><desc id="curveDesc"></desc></svg></div>
-  <div class="compare-row" id="compareRow"></div>
-  <p class="small" style="margin-top:14px;">A number like this can be hard to sit with. If anything here stays with you, it's worth talking it through with a doctor or someone you trust.</p>
+  <p class="small" style="margin-top:20px;">A number like this can be hard to sit with. If anything here stays with you, it's worth talking it through with a doctor or someone you trust.</p>
 </section>
 
 <section class="tier-3 method-appendix plate" id="ledgerSection" data-plate="ledger">
@@ -1464,7 +1459,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:none;}
   <span class="small import-status" role="status"></span>
   <button class="secondary danger" id="wipeBtn" type="button">Wipe everything</button>
 </footer>
-<p class="csp-note">Nothing on this page is sent anywhere. There's no server to send it to, and the page's own Content-Security-Policy sets <code>connect-src 'none'</code>, which blocks scripted network requests outright rather than just promising not to make them. Open DevTools &rarr; Network and reload; you'll see this page and, if the SheetJS library alongside it loaded too, that file as well &mdash; one or two files depending on whether that library is present, both served from the same origin, and nothing else &mdash; if the site's host injects a script of its own, it shows up there as a request the policy blocked. Once the page is open, it keeps working with your wifi off; this page doesn't install anything to make a later cold reload work offline. Two honest caveats: a meta-tag CSP governs scripted requests, not a link you click yourself, and your answers <em>are</em> written to this browser's <code>localStorage</code> so they survive a reload &mdash; &ldquo;Wipe everything&rdquo; deletes them. Bulk mode's spreadsheet upload works the same way: it's read locally through the browser's File API and never leaves your device, and the Network tab stays just as quiet. Bulk mode's spreadsheet reading and writing runs on the SheetJS Community Edition library (Apache License 2.0, version 0.20.3), served as a same-origin file (<code>xlsx.full.min.js</code>) rather than fetched from a third-party CDN, so it still works under the same <code>connect-src 'none'</code> policy &mdash; see <a href="https://sheetjs.com" target="_blank" rel="noopener noreferrer">sheetjs.com</a>. Keep that file alongside this one; without it, bulk mode is disabled automatically rather than left to fail silently. Nothing you upload in bulk mode is written to <code>localStorage</code>; it lives only in this tab and is gone on reload.</p>
+<p class="csp-note">Nothing on this page is sent anywhere. There's no server to send it to, and the page's own Content-Security-Policy sets <code>connect-src 'none'</code>, which blocks scripted network requests outright rather than just promising not to make them. Open DevTools &rarr; Network and reload; you'll see this page, its stylesheet, one small script and its typefaces, and, if the SheetJS library alongside it loaded too, that file as well &mdash; a handful of files, all served from the same origin, and nothing else &mdash; if the site's host injects a script of its own, it shows up there as a request the policy blocked. Once the page is open, it keeps working with your wifi off; this page doesn't install anything to make a later cold reload work offline. Two honest caveats: a meta-tag CSP governs scripted requests, not a link you click yourself, and your answers <em>are</em> written to this browser's <code>localStorage</code> so they survive a reload &mdash; &ldquo;Wipe everything&rdquo; deletes them. Bulk mode's spreadsheet upload works the same way: it's read locally through the browser's File API and never leaves your device, and the Network tab stays just as quiet. Bulk mode's spreadsheet reading and writing runs on the SheetJS Community Edition library (Apache License 2.0, version 0.20.3), served as a same-origin file (<code>xlsx.full.min.js</code>) rather than fetched from a third-party CDN, so it still works under the same <code>connect-src 'none'</code> policy &mdash; see <a href="https://sheetjs.com" target="_blank" rel="noopener noreferrer">sheetjs.com</a>. Keep that file alongside this one; without it, bulk mode is disabled automatically rather than left to fail silently. Nothing you upload in bulk mode is written to <code>localStorage</code>; it lives only in this tab and is gone on reload.</p>
 </div>
 
 </div>
@@ -2326,6 +2321,7 @@ function monteCarloMedian(qxArray, startAge, selections, factors, groups, runs, 
 
 <script src="xlsx.full.min.js"></script>
 <script>Object.freeze(Object.prototype);</script>
+<script src="js/mirror.js"></script>
 
 <script>
 (function(){
@@ -2499,6 +2495,7 @@ function mixCoverageText(iso3, sex){
   return "Your answers on " + cov.map(function(id){ return lbl[id]; }).join(", ") + " are compared with " + possessive(name) + " own published rates for your sex" + (missing.length ? " (no " + name + " figure for " + missing.map(function(id){ return lbl[id]; }).join(", ") + ")" : "") + ". The other questions use a global average.";
 }
 function renderCountryQuality(){
+  if(typeof window.drawMirror === "function") window.drawMirror(selectedCountry);
   const info = countrySourceInfo(selectedCountry);
   const host = document.getElementById("countryQuality");
   host.innerHTML = "";
@@ -2540,13 +2537,26 @@ function setComboIndex(i){
   const active = opts[comboIndex];
   comboInput.setAttribute("aria-activedescendant", active.id);
   const top = active.offsetTop, bot = top + active.offsetHeight;
-  if(top < comboList.scrollTop) comboList.scrollTop = top;
-  else if(bot > comboList.scrollTop + comboList.clientHeight) comboList.scrollTop = bot - comboList.clientHeight;
+  const glide = comboList.querySelector(".combo-glide");
+  if(glide){ glide.style.height = active.offsetHeight + "px"; glide.style.transform = "translateY(" + top + "px)"; }
+  const head = comboList.querySelector(".combo-letter") ? 36 : 6;
+  if(top - head < comboList.scrollTop) comboList.scrollTop = top - head;
+  else if(bot + 6 > comboList.scrollTop + comboList.clientHeight) comboList.scrollTop = bot + 6 - comboList.clientHeight;
+}
+function comboName(name, typed){
+  const span = el("span",{class:"combo-name"});
+  const at = typed ? name.toLowerCase().indexOf(typed.toLowerCase()) : -1;
+  if(at < 0){ span.textContent = name; return span; }
+  span.appendChild(document.createTextNode(name.slice(0, at)));
+  span.appendChild(el("mark",{text:name.slice(at, at + typed.length)}));
+  span.appendChild(document.createTextNode(name.slice(at + typed.length)));
+  return span;
 }
 function renderComboList(filter){
   const allItems = buildComboItems(filter);
-  const COMBO_CAP = 60;
-  comboItems = allItems.slice(0, COMBO_CAP);
+  const typed = (filter || "").trim();
+  let letter = "";
+  comboItems = allItems;
   comboList.innerHTML = "";
   if(!comboItems.length){
     comboList.appendChild(el("li",{class:"combo-empty",
@@ -2555,22 +2565,30 @@ function renderComboList(filter){
     comboInput.removeAttribute("aria-activedescendant");
     return;
   }
+  const glide = el("li",{class:"combo-glide", role:"presentation", "aria-hidden":"true"});
+  comboList.appendChild(glide);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ glide.classList.add("ready"); }); });
   comboItems.forEach(function(iso3){
+    const initial = COUNTRIES[iso3].name.charAt(0);
+    if(!typed && initial !== letter){
+      letter = initial;
+      comboList.appendChild(el("li",{class:"combo-letter", role:"presentation", "aria-hidden":"true", text:letter}));
+    }
     const hi = (iso3 === "USA" || COUNTRIES[iso3].hmd);
     const li = el("li",{class:"combo-opt", role:"option", id:"copt-" + iso3,
       "aria-selected": iso3 === selectedCountry ? "true" : "false"},[
-      el("span",{class:"combo-name", text:COUNTRIES[iso3].name}),
+      comboName(COUNTRIES[iso3].name, typed),
       el("span",{class:"combo-tier" + (hi ? " hi" : ""), text:countryTier(iso3)})
     ]);
     li.setAttribute("data-iso", iso3);
     comboList.appendChild(li);
   });
-  if(allItems.length > COMBO_CAP){
-    comboList.appendChild(el("li",{class:"combo-empty", role:"presentation",
-      text:(allItems.length - COMBO_CAP) + " more \u2014 keep typing to narrow it down."}));
-  }
   const cur = comboItems.indexOf(selectedCountry);
   setComboIndex(cur >= 0 ? cur : 0);
+  if(!typed && cur >= 0){
+    const chosen = comboList.querySelectorAll(".combo-opt")[cur];
+    comboList.scrollTop = chosen.offsetTop - (comboList.clientHeight - chosen.offsetHeight) / 2;
+  }
 }
 function openCombo(showAll){
   comboOpen = true;
@@ -2882,7 +2900,9 @@ function renderQuestionsInto(hostId, selectionsObj){
         return checked ? optionLabel(factor, checked.value) : "";
       }, "your answer for " + factor.question, true));
       head.appendChild(labelRow);
-      head.appendChild(el("span", {class:"qsource", text:"Source: " + factor.source + (factor.adjusted ? " \u2014 adjusted for: " + factor.adjusted : "")}));
+      head.appendChild(factor.adjusted
+        ? el("details", {class:"qsource"}, [el("summary", {text:"Source: " + factor.source}), el("p", {text:"Adjusted for: " + factor.adjusted + "."})])
+        : el("span", {class:"qsource", text:"Source: " + factor.source}));
       fieldset.appendChild(head);
       factor.options.forEach(function(opt){
         const label = el("label", {class:"opt"});
@@ -3196,7 +3216,10 @@ function renderSensitivity(r){
     if(teaser) teaser.textContent = "Other reasonable assumptions move the median across " + fmt1(hi - lo) + " yr";
   }
 }
-const EXPLORE_COLOR = { light:"#C07A3E", dark:"#E0A56E" };
+function sheetWidth(){
+  const hero = document.getElementById("thresholdPlate");
+  return Math.max(300, Math.min(1080, Math.round((hero && hero.clientWidth) || 1080)));
+}
 function exploreSettings(){
   const g = function(id){ return document.getElementById(id); };
   const lam = Object.create(null);
@@ -3273,7 +3296,9 @@ function renderExplore(r){
   ].forEach(function(c){
     row.appendChild(el("div",{class:"compare-item"},[el("div",{class:"label",text:c[0]}), el("div",{class:"val",text:c[1]})]));
   });
-  const W = 680, H = 220, padL = 44, padR = 14, padT = 12, padB = 26;
+  const sheet = sheetWidth();
+  const W = sheet > 740 ? sheet - 280 : sheet, H = 240, padL = 48, padR = 14, padT = 12, padB = 28;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   const lastAbove = function(rows){ let l = rows[0].age; rows.forEach(function(x){ if(x.survival > 0.02) l = x.age; }); return l; };
   let end = Math.min(Math.max(lastAbove(r.rowsFull), lastAbove(rowsX), r.age + 15), r.rowsFull[r.rowsFull.length-1].age);
   const xs = function(a){ return padL + (a - r.age)/(end - r.age)*(W-padL-padR); };
@@ -3286,7 +3311,7 @@ function renderExplore(r){
   });
   const t50 = svgEl("text",{x:padL-6,y:ys(0.5)+4,fill:C.label,"font-size":11,"text-anchor":"end"}); t50.textContent = "50%"; svg.appendChild(t50);
   svg.appendChild(svgEl("path",{d:pathD(r.rowsFull,r.age,end,xs,ys),fill:"none",stroke:C.full,"stroke-width":2}));
-  const ec = root.getAttribute("data-resolved") === "dark" ? EXPLORE_COLOR.dark : EXPLORE_COLOR.light;
+  const ec = cssVar("--chart-explore");
   svg.appendChild(svgEl("path",{d:pathD(rowsX,r.age,end,xs,ys),fill:"none",stroke:ec,"stroke-width":2.2,"stroke-dasharray":"6,4"}));
 }
 function renderHonesty(r){
@@ -3533,14 +3558,22 @@ function renderCurve(r, animate){
   svg.appendChild(t1);
   const d2 = document.createElementNS(SVGNS,"desc"); d2.id = "curveDesc"; svg.appendChild(d2);
 
+  const W = sheetWidth(), narrow = W < 560, H = narrow ? 300 : 410, padL = 52, padR = 18, padT = 18, padB = 36;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   const defs = document.createElementNS(SVGNS,"defs");
+  const comb = svgEl("pattern",{id:"gapComb", width:5, height:8, patternUnits:"userSpaceOnUse"});
+  comb.appendChild(svgEl("path",{d:"M2.5,0V8"}));
+  defs.appendChild(comb);
+  const hatch = svgEl("pattern",{id:"gapHatch", width:9, height:9, patternUnits:"userSpaceOnUse", patternTransform:"rotate(28)"});
+  hatch.appendChild(svgEl("path",{d:"M4,0V9"}));
+  defs.appendChild(hatch);
   const fadeGrad = svgEl("linearGradient",{id:"curveFade","x1":"0%","y1":"0%","x2":"100%","y2":"0%"});
   fadeGrad.appendChild(svgEl("stop",{offset:"0%","stop-color":"white"}));
   fadeGrad.appendChild(svgEl("stop",{offset:"78%","stop-color":"white"}));
   fadeGrad.appendChild(svgEl("stop",{offset:"100%","stop-color":"black"}));
   defs.appendChild(fadeGrad);
   const fadeMask = svgEl("mask",{id:"curveFadeMask"});
-  fadeMask.appendChild(svgEl("rect",{x:0,y:0,width:680,height:320,fill:"url(#curveFade)"}));
+  fadeMask.appendChild(svgEl("rect",{x:0,y:0,width:W,height:H,fill:"url(#curveFade)"}));
   defs.appendChild(fadeMask);
   svg.appendChild(defs);
 
@@ -3554,7 +3587,6 @@ function renderCurve(r, animate){
     return;
   }
 
-  const W = 680, H = 320, padL = 52, padR = 18, padT = 18, padB = 34;
   const plotW = W-padL-padR, plotH = H-padT-padB;
 
   function lastAbove(rows, thr){
@@ -3584,17 +3616,17 @@ function renderCurve(r, animate){
     svg.appendChild(tick);
   });
 
-  const mid = Math.round((r.age + end)/2);
-  const ticks = (end - r.age) >= 24 ? [r.age, mid, end] : [r.age, end];
+  const ticks = [r.age], step = narrow ? 20 : 10;
+  for(let a = Math.ceil((r.age + 5) / step) * step; a < end - 4; a += step) ticks.push(a);
+  ticks.push(end);
   ticks.forEach(function(a){
     const t = svgEl("text",{x:xs(a),y:H-padB+18,fill:C.label,"font-size":11,
       "text-anchor": a === r.age ? "start" : (a === end ? "end" : "middle")});
-    t.textContent = "age " + a;
+    t.textContent = (a === r.age ? "age " : "") + a;
     svg.appendChild(t);
   });
 
   const gap = svgEl("path",{class:"gap-wash", d:gapWashD(r.rowsFull,r.rowsBase,r.age,end,xs,ys)});
-  gap.style.fill = "var(--gap-wash-color)";
   gap.setAttribute("data-shown", animate ? "false" : "true");
   svg.appendChild(gap);
 
@@ -4027,6 +4059,15 @@ document.querySelectorAll('input[name="sex"]').forEach(function(r){
 });
 
 onThemeChange(function(){ if(lastResult){ renderCurve(lastResult); renderExplore(lastResult); } });
+let resizeTimer = 0, drawnWidth = sheetWidth();
+window.addEventListener("resize", function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){
+    if(sheetWidth() === drawnWidth) return;
+    drawnWidth = sheetWidth();
+    if(lastResult){ renderCurve(lastResult); renderExplore(lastResult); }
+  }, 180);
+});
 
 function buildOptionIndex(factor){
   const idx = Object.create(null);
@@ -4606,13 +4647,13 @@ function buildRail(){
   svg.setAttribute("aria-hidden", "true");
   const track = document.createElementNS(svgns, "path");
   track.setAttribute("class", "line-rail-track");
-  track.setAttribute("d", "M24,20 C14,100 34,180 24,260 C14,340 34,420 24,500 C14,580 34,660 24,740 C14,820 34,900 24,980");
+  track.setAttribute("d", "M24,20 V980");
   svg.appendChild(track);
   [
-    "M24,20 C14,100 34,180 24,260",
-    "M24,260 C14,340 34,420 24,500",
-    "M24,500 C14,580 34,660 24,740",
-    "M24,740 C14,820 34,900 24,980"
+    "M24,20 V260",
+    "M24,260 V500",
+    "M24,500 V740",
+    "M24,740 V980"
   ].forEach(function(d, i){
     const p = document.createElementNS(svgns, "path");
     p.setAttribute("class", "line-rail-seg");
